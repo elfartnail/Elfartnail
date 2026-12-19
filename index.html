@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ELFART NAIL</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf7f3;--nude:#ecdccf;--pow:#f4e4e0;--rose:#d8a9a3;--rose2:#b5827c;--ink:#55453e;--mut:#9b8b82}
+*{box-sizing:border-box}
+body{margin:0;font-family:Jost,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;margin:0}
+.hero{padding:56px 22px 44px;text-align:center;background:linear-gradient(180deg,var(--pow),var(--bg))}
+.hero h1{font-size:52px;letter-spacing:.14em;font-weight:500}
+.hero p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;color:var(--rose2);margin:6px 0 22px}
+nav{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;font-size:14px;padding:8px 14px;border:1px solid var(--nude);border-radius:99px;background:#fff}
+main{max-width:560px;margin:0 auto;padding:0 16px 60px}
+section{margin-top:34px}
+section>h2{font-size:30px;margin-bottom:12px}
+.card{background:#fff;border:1px solid var(--nude);border-radius:18px;padding:18px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--pow)}
+.row:last-child{border:0}
+small,.mut{color:var(--mut)}
+label{display:block;font-size:13px;color:var(--mut);margin:12px 0 4px}
+input,select{width:100%;padding:12px;font:inherit;border:1px solid var(--nude);border-radius:12px;background:var(--bg);color:var(--ink)}
+.btn{display:block;width:100%;margin-top:14px;padding:13px;border:0;border-radius:99px;background:var(--rose2);color:#fff;font:500 16px Jost,sans-serif;cursor:pointer}
+.btn.ghost{background:var(--pow);color:var(--ink)}
+.btn:disabled{opacity:.5}
+.btn:focus-visible,input:focus-visible,select:focus-visible,.sl:focus-visible,nav a:focus-visible{outline:2px solid var(--rose2);outline-offset:2px}
+.tabs{display:flex;gap:6px;margin-bottom:6px}
+.tabs button{flex:1;padding:10px;border:1px solid var(--nude);background:#fff;border-radius:12px;font:inherit;cursor:pointer}
+.tabs .on{background:var(--pow);border-color:var(--rose)}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--mut);margin-top:12px}
+.chk input{width:auto;margin-top:3px}
+#slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.sl{padding:10px 0;border:1px solid var(--nude);background:#fff;border-radius:10px;font:inherit;cursor:pointer}
+.sl.on{background:var(--rose2);color:#fff;border-color:var(--rose2)}
+.loy{background:linear-gradient(135deg,var(--pow),var(--nude));text-align:center;padding:22px}
+.loy h3{font-size:26px;letter-spacing:.1em}
+.stamps{display:flex;justify-content:center;gap:16px;margin:18px 0 10px}
+.st{width:66px;height:66px;border-radius:50%;border:2px dashed var(--rose);display:grid;place-items:center;font-size:28px;color:transparent;background:rgba(255,255,255,.5)}
+.st.on{border:2px solid var(--rose2);background:#fff;color:var(--rose2);animation:pop .5s}
+@keyframes pop{from{transform:scale(.6)}to{transform:scale(1)}}
+.tag{font-size:12px;padding:2px 10px;border-radius:99px;background:var(--pow)}
+.tag.ok{background:#e3efe0}
+.x{background:none;border:0;color:var(--rose2);cursor:pointer;font:inherit;text-decoration:underline}
+#modal{position:fixed;inset:0;background:rgba(85,69,62,.55);display:none;place-items:center;padding:16px;z-index:9}
+#modal.on{display:grid}
+.mbox{background:var(--bg);border-radius:22px;padding:22px;max-width:380px;width:100%;text-align:center}
+.wrap{position:relative;width:300px;max-width:100%;margin:10px auto}
+.wrap canvas{width:100%;border-radius:50%;box-shadow:0 0 0 6px #fff,0 0 0 8px var(--rose)}
+.wrap:before{content:"";position:absolute;top:-10px;left:50%;margin-left:-11px;border:11px solid transparent;border-top:22px solid var(--rose2);z-index:2}
+.box{font-size:110px;cursor:pointer;background:none;border:0;animation:shake 1.6s infinite}
+@keyframes shake{0%,100%{transform:rotate(0)}10%,30%{transform:rotate(-8deg)}20%,40%{transform:rotate(8deg)}50%{transform:rotate(0)}}
+.win{font-family:'Cormorant Garamond',serif;font-size:26px;line-height:1.2;margin:10px 0}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(90px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;transition:.3s;z-index:20;max-width:90%;text-align:center}
+#toast.on{transform:translateX(-50%)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header class="hero"><h1>ELFART NAIL</h1><p>Tırnaklarınıza özenle</p>
+<nav><a href="#hizmetler">Hizmetler</a><a href="#randevu">Randevu</a><a href="#hesap">Kartım</a><a href="#iletisim">İletişim</a></nav></header>
+<main>
+<section id="hizmetler"><h2>Hizmetler ve fiyatlar</h2><div class="card" id="svcList">Yükleniyor…</div></section>
+
+<section id="randevu"><h2>Online randevu</h2><div class="card">
+<label for="svcSel">Hizmet</label><select id="svcSel"></select>
+<label for="date">Tarih</label><input type="date" id="date">
+<div id="slots"></div>
+<button class="btn" id="bookBtn">Randevuyu onayla</button></div></section>
+
+<section id="hesap"><h2 id="hesapH">Giriş yap</h2>
+<div class="card" id="auth">
+<div class="tabs"><button class="on" id="tLogin">Giriş</button><button id="tReg">Kayıt ol</button></div>
+<div id="regOnly" hidden><label for="rn">Ad soyad</label><input id="rn" autocomplete="name"></div>
+<label for="rp">Telefon numarası</label><input id="rp" type="tel" inputmode="tel" placeholder="05xx xxx xx xx" autocomplete="tel">
+<label for="rpin">Şifre (4-6 rakam)</label><input id="rpin" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password">
+<label class="chk" id="regChk" hidden><input type="checkbox" id="kvkk"><span>Kişisel verilerimin (ad soyad, telefon) randevu ve sadakat kartı hizmeti için işlenmesini kabul ediyorum.</span></label>
+<button class="btn" id="authBtn">Giriş yap</button></div>
+
+<div id="acct" hidden>
+<div class="card loy"><h3>ELFART NAIL</h3><div class="stamps" id="stamps"></div><div id="loyMsg"></div></div>
+<div id="spinBox" hidden class="card" style="margin-top:12px;text-align:center"><b>Sürpriz hakkın hazır!</b>
+<button class="btn" id="goWheel">Çarkı çevir</button><button class="btn ghost" id="goBox">Hediye kutusunu aç</button></div>
+<h2 style="margin-top:28px;font-size:24px">Randevularım</h2><div class="card" id="appts"></div>
+<h2 style="margin-top:28px;font-size:24px">Hediyelerim</h2><div class="card" id="prizes"></div>
+<button class="btn ghost" id="logout">Çıkış yap</button></div></section>
+
+<section id="iletisim"><h2>İletişim</h2><div class="card" id="contact"></div></section>
+</main>
+<div id="modal"><div class="mbox" id="mbox"></div></div><div id="toast"></div>
+<script>
+const C={URL:'https://dicimhifkdwmnjhtiuug.supabase.co',KEY:'sb_publishable_-TxpMrDFhnJKFJgqhoHtwA_PQUzLbVl',
+ /* İletişim bilgilerini buraya yaz */ TELEFON:'',WHATSAPP:'',INSTAGRAM:'',ADRES:''};
+const $=s=>document.querySelector(s),H={apikey:C.KEY,'Content-Type':'application/json'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function rpc(fn,a={}){const r=await fetch(C.URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:H,body:JSON.stringify(a)});
+ const j=await r.json().catch(()=>null);if(!r.ok)throw new Error((j&&j.message)||'Bir hata oluştu, tekrar deneyin');return j}
+let tok=localStorage.getItem('tok'),slot=null,reg=false;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),3800)}
+const tz='Europe/Istanbul',fmt=i=>new Date(i).toLocaleString('tr-TR',{timeZone:tz,day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}),
+ hm=i=>new Date(i).toLocaleTimeString('tr-TR',{timeZone:tz,hour:'2-digit',minute:'2-digit'}),
+ day=i=>new Date(i).toLocaleDateString('tr-TR',{timeZone:tz,day:'numeric',month:'long',year:'numeric'});
+async function loadSvc(){try{const r=await fetch(C.URL+'/rest/v1/services?select=*&active=eq.true&order=id',{headers:H});const s=await r.json();
+ $('#svcList').innerHTML=s.map(x=>`<div class="row"><span>${esc(x.name)} <small>${x.duration_min} dk</small></span><b>${Number(x.price)>0?esc(x.price)+' ₺':'Fiyat için sorun'}</b></div>`).join('');
+ $('#svcSel').innerHTML=s.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}catch(e){$('#svcList').textContent='Hizmetler yüklenemedi, sayfayı yenileyin.'}}
+function mode(r){reg=r;$('#tReg').classList.toggle('on',r);$('#tLogin').classList.toggle('on',!r);$('#regOnly').hidden=!r;$('#regChk').hidden=!r;$('#authBtn').textContent=r?'Kayıt ol':'Giriş yap'}
+$('#tReg').onclick=()=>mode(true);$('#tLogin').onclick=()=>mode(false);
+$('#authBtn').onclick=async()=>{const b=$('#authBtn');b.disabled=true;try{
+ if(reg){if(!$('#kvkk').checked)throw new Error('Devam etmek için onay kutusunu işaretleyin');
+  tok=await rpc('register_customer',{p_name:$('#rn').value,p_phone:$('#rp').value,p_pin:$('#rpin').value})}
+ else{tok=await rpc('login_customer',{p_phone:$('#rp').value,p_pin:$('#rpin').value});if(!tok)throw new Error('Telefon veya şifre hatalı')}
+ localStorage.setItem('tok',tok);$('#rpin').value='';await refresh();location.hash='hesap'}catch(e){toast(e.message)}b.disabled=false};
+$('#logout').onclick=()=>{localStorage.removeItem('tok');tok=null;refresh()};
+async function refresh(){let me=null;if(tok){try{me=await rpc('get_me',{p_token:tok})}catch(e){}if(!me){tok=null;localStorage.removeItem('tok')}}
+ $('#auth').hidden=!!me;$('#acct').hidden=!me;
+ if(!me){$('#hesapH').textContent='Giriş yap';return}
+ $('#hesapH').textContent='Hoş geldin, '+me.full_name.split(' ')[0]+' 🤍';await account()}
+async function account(){try{const [c,a,p]=await Promise.all([rpc('get_my_card',{p_token:tok}),rpc('get_my_appointments',{p_token:tok}),rpc('get_my_prizes',{p_token:tok})]);
+ $('#stamps').innerHTML=[0,1,2].map(i=>`<div class="st ${i<c.filled?'on':''}">♡</div>`).join('');
+ $('#loyMsg').textContent=c.pending_spins>0?'Tebrikler! Sürpriz hakkın hazır 🎁':c.remaining==1?'Bir sonraki sürprizine sadece 1 damga kaldı! 🎁':`Sürprize ${c.remaining} damga kaldı`;
+ $('#spinBox').hidden=c.pending_spins<1;
+ const L={scheduled:'Bekleniyor',completed:'Tamamlandı',cancelled:'İptal',no_show:'Gelmedi'};
+ $('#appts').innerHTML=a.length?a.map(x=>`<div class="row"><span>${esc(x.service)}<br><small>${fmt(x.starts_at)}</small></span><span><span class="tag ${x.status=='completed'?'ok':''}">${L[x.status]}</span>${x.status=='scheduled'&&new Date(x.starts_at)>Date.now()+72e5?`<br><button class="x" data-c="${x.id}">İptal et</button>`:''}</span></div>`).join(''):'<span class="mut">Henüz randevun yok.</span>';
+ const S={available:'Kullanılabilir',used:'Kullanıldı',expired:'Süresi doldu'};
+ $('#prizes').innerHTML=p.length?p.map(x=>`<div class="row"><span>${esc(x.prize_name)}<br><small>Kazanıldı: ${day(x.won_at)} · Son kullanım: ${day(x.expires_at)}</small></span><span class="tag ${x.status=='available'?'ok':''}">${S[x.status]}</span></div>`).join(''):'<span class="mut">3 damgada ilk sürprizini kazanırsın.</span>'}catch(e){toast(e.message)}}
+$('#appts').onclick=async e=>{const id=e.target.dataset.c;if(!id||!confirm('Randevuyu iptal etmek istiyor musun?'))return;
+ try{await rpc('cancel_my_appointment',{p_token:tok,p_id:id});toast('Randevu iptal edildi');account();loadSlots()}catch(x){toast(x.message)}};
+async function loadSlots(){const d=$('#date').value,s=+$('#svcSel').value;slot=null;if(!d||!s){$('#slots').innerHTML='';return}
+ $('#slots').innerHTML='<span class="mut">Yükleniyor…</span>';try{const a=await rpc('get_available_slots',{p_date:d,p_service_id:s});
+ $('#slots').innerHTML=a.length?a.map(t=>`<button class="sl" data-t="${t}">${hm(t)}</button>`).join(''):'<span class="mut" style="grid-column:1/-1">Bu gün için uygun saat yok.</span>'}catch(e){toast(e.message)}}
+$('#date').min=new Date().toLocaleDateString('sv',{timeZone:tz});$('#date').onchange=loadSlots;$('#svcSel').onchange=loadSlots;
+$('#slots').onclick=e=>{const t=e.target.dataset.t;if(!t)return;slot=t;document.querySelectorAll('.sl').forEach(b=>b.classList.toggle('on',b===e.target))};
+$('#bookBtn').onclick=async()=>{if(!tok){toast('Randevu için önce giriş yap veya kayıt ol');location.hash='hesap';return}
+ if(!slot){toast('Lütfen bir saat seç');return}const b=$('#bookBtn');b.disabled=true;
+ try{await rpc('book_appointment',{p_token:tok,p_service_id:+$('#svcSel').value,p_starts:slot});toast('Randevun oluşturuldu 🤍');account();loadSlots()}catch(e){toast(e.message);loadSlots()}b.disabled=false};
+/* Sürpriz: çark ve kutu */
+const M=h=>{$('#mbox').innerHTML=h;$('#modal').classList.add('on')},closeM=()=>{$('#modal').classList.remove('on');account()};
+function result(r){return `<div style="font-size:54px">🎉</div><div class="win">Tebrikler! 🎁<br>ELFART NAIL sürprizinden<br><b>${esc(r.prize_name)}</b> kazandın!</div><small>Son kullanım: ${day(r.expires_at)}</small><button class="btn" onclick="closeM()">Harika!</button>`}
+$('#goBox').onclick=()=>{M(`<h2>Sürpriz kutun</h2><p class="mut">Açmak için dokun</p><button class="box" id="bx" aria-label="Hediye kutusunu aç">🎁</button>`);
+ $('#bx').onclick=async()=>{$('#bx').onclick=null;try{const r=await rpc('spin_wheel',{p_token:tok});$('#bx').style.animation='none';$('#bx').textContent='🎊';setTimeout(()=>M(result(r)),900)}catch(e){toast(e.message);closeM()}}};
+$('#goWheel').onclick=async()=>{let items;try{items=await rpc('get_wheel_prizes')}catch(e){return toast(e.message)}
+ M(`<h2>Ödül çarkı</h2><div class="wrap"><canvas id="cv" width="320" height="320"></canvas></div><button class="btn" id="spin">Çevir</button>`);
+ const cv=$('#cv'),x=cv.getContext('2d'),n=items.length,a=2*Math.PI/n,R=160,cols=['#f4dcd6','#ecdccf','#e9c7c1','#f8eee6'];
+ items.forEach((p,i)=>{x.beginPath();x.moveTo(R,R);x.arc(R,R,R-4,i*a-Math.PI/2,(i+1)*a-Math.PI/2);x.fillStyle=cols[i%4];x.fill();x.strokeStyle='#fff';x.lineWidth=2;x.stroke();
+  x.save();x.translate(R,R);x.rotate((i+.5)*a-Math.PI/2);x.fillStyle='#55453e';x.font='12px Jost,sans-serif';x.textAlign='right';x.fillText(p.name.length>20?p.name.slice(0,19)+'…':p.name,R-14,4);x.restore()});
+ $('#spin').onclick=async()=>{$('#spin').disabled=true;try{const r=await rpc('spin_wheel',{p_token:tok});let i=items.findIndex(p=>p.id==r.prize_id);if(i<0)i=0;
+  cv.style.transition='transform 5s cubic-bezier(.15,.7,.1,1)';cv.style.transform=`rotate(${360*6-(i+.5)*360/n}deg)`;setTimeout(()=>M(result(r)),5600)}catch(e){toast(e.message);closeM()}}};
+$('#modal').onclick=e=>{if(e.target.id=='modal'&&!document.querySelector('#spin:disabled')&&!document.querySelector('#bx'))closeM()};
+const ct=[];if(C.TELEFON)ct.push(`<div class="row"><span>Telefon</span><a href="tel:${esc(C.TELEFON)}">${esc(C.TELEFON)}</a></div>`);
+if(C.WHATSAPP)ct.push(`<div class="row"><span>WhatsApp</span><a href="https://wa.me/${esc(C.WHATSAPP)}">Mesaj gönder</a></div>`);
+if(C.INSTAGRAM)ct.push(`<div class="row"><span>Instagram</span><a href="https://instagram.com/${esc(C.INSTAGRAM)}">@${esc(C.INSTAGRAM)}</a></div>`);
+if(C.ADRES)ct.push(`<div class="row"><span>Adres</span><span>${esc(C.ADRES)}</span></div>`);
+$('#contact').innerHTML=ct.join('')||'<span class="mut">İletişim bilgileri yakında eklenecek.</span>';
+loadSvc().then(()=>{});refresh();
+</script></body></html>
