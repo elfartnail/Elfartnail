@@ -79,7 +79,7 @@ input,select{width:100%;padding:12px;font:inherit;border:1px solid var(--nude);b
 <div id="acct" hidden>
 <div class="card loy"><h3>ELFART NAIL</h3><div class="stamps" id="stamps"></div><div id="loyMsg"></div></div>
 <div id="spinBox" hidden class="card" style="margin-top:12px;text-align:center"><b>Sürpriz hakkın hazır!</b>
-<button class="btn" id="goWheel">Çarkı çevir</button><button class="btn ghost" id="goBox">Hediye kutusunu aç</button></div>
+<button class="btn" id="goWheel">Çarkı çevir</button></div>
 <h2 style="margin-top:28px;font-size:24px">Randevularım</h2><div class="card" id="appts"></div>
 <h2 style="margin-top:28px;font-size:24px">Hediyelerim</h2><div class="card" id="prizes"></div>
 <button class="btn ghost" id="logout">Çıkış yap</button></div></section>
@@ -89,7 +89,7 @@ input,select{width:100%;padding:12px;font:inherit;border:1px solid var(--nude);b
 <div id="modal"><div class="mbox" id="mbox"></div></div><div id="toast"></div>
 <script>
 const C={URL:'https://dicimhifkdwmnjhtiuug.supabase.co',KEY:'sb_publishable_-TxpMrDFhnJKFJgqhoHtwA_PQUzLbVl',
- /* İletişim bilgilerini buraya yaz */ TELEFON:'',WHATSAPP:'',INSTAGRAM:'',ADRES:''};
+ /* İletişim bilgilerini buraya yaz */ TELEFON:'05537017870',WHATSAPP:'905537017870',INSTAGRAM:'elfart.nail',ADRES:''};
 const $=s=>document.querySelector(s),H={apikey:C.KEY,'Content-Type':'application/json'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function rpc(fn,a={}){const r=await fetch(C.URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:H,body:JSON.stringify(a)});
@@ -135,8 +135,6 @@ $('#bookBtn').onclick=async()=>{if(!tok){toast('Randevu için önce giriş yap v
 /* Sürpriz: çark ve kutu */
 const M=h=>{$('#mbox').innerHTML=h;$('#modal').classList.add('on')},closeM=()=>{$('#modal').classList.remove('on');account()};
 function result(r){return `<div style="font-size:54px">🎉</div><div class="win">Tebrikler! 🎁<br>ELFART NAIL sürprizinden<br><b>${esc(r.prize_name)}</b> kazandın!</div><small>Son kullanım: ${day(r.expires_at)}</small><button class="btn" onclick="closeM()">Harika!</button>`}
-$('#goBox').onclick=()=>{M(`<h2>Sürpriz kutun</h2><p class="mut">Açmak için dokun</p><button class="box" id="bx" aria-label="Hediye kutusunu aç">🎁</button>`);
- $('#bx').onclick=async()=>{$('#bx').onclick=null;try{const r=await rpc('spin_wheel',{p_token:tok});$('#bx').style.animation='none';$('#bx').textContent='🎊';setTimeout(()=>M(result(r)),900)}catch(e){toast(e.message);closeM()}}};
 $('#goWheel').onclick=async()=>{let items;try{items=await rpc('get_wheel_prizes')}catch(e){return toast(e.message)}
  M(`<h2>Ödül çarkı</h2><div class="wrap"><canvas id="cv" width="320" height="320"></canvas></div><button class="btn" id="spin">Çevir</button>`);
  const cv=$('#cv'),x=cv.getContext('2d'),n=items.length,a=2*Math.PI/n,R=160,cols=['#f4dcd6','#ecdccf','#e9c7c1','#f8eee6'];
