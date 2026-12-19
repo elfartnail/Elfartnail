@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ELFART NAIL · Yönetim</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf7f3;--nude:#ecdccf;--pow:#f4e4e0;--rose:#d8a9a3;--rose2:#b5827c;--ink:#55453e;--mut:#9b8b82}
+*{box-sizing:border-box}
+body{margin:0;font-family:Jost,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+h1,h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;margin:0}
+header{padding:18px 16px;background:var(--pow);display:flex;justify-content:space-between;align-items:center}
+header h1{font-size:26px;letter-spacing:.1em}
+main{max-width:640px;margin:0 auto;padding:14px 14px 70px}
+.card{background:#fff;border:1px solid var(--nude);border-radius:16px;padding:14px;margin-bottom:10px}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input,select{width:100%;padding:10px;font:inherit;border:1px solid var(--nude);border-radius:10px;background:var(--bg);color:var(--ink)}
+.btn{padding:10px 14px;border:0;border-radius:99px;background:var(--rose2);color:#fff;font:500 14px Jost,sans-serif;cursor:pointer}
+.btn.g{background:var(--pow);color:var(--ink)}.btn.r{background:#e8c9c5;color:#7a3b35}
+.btn.w{display:block;width:100%;margin-top:14px;padding:13px;font-size:16px}
+.btn:disabled{opacity:.5}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}
+.tabs button{flex:0 0 auto;padding:9px 14px;border:1px solid var(--nude);background:#fff;border-radius:99px;font:inherit;cursor:pointer}
+.tabs .on{background:var(--rose2);color:#fff;border-color:var(--rose2)}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.top{display:flex;justify-content:space-between;gap:8px}
+small,.mut{color:var(--mut)}
+.tag{font-size:12px;padding:2px 10px;border-radius:99px;background:var(--pow);white-space:nowrap}
+.tag.ok{background:#e3efe0}.tag.bad{background:#f3dcd9}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dr{display:flex;gap:8px;align-items:end;margin-bottom:12px}.dr>div{flex:1}
+a{color:var(--rose2)}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(90px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;transition:.3s;z-index:9;max-width:90%;text-align:center}
+#toast.on{transform:translateX(-50%)}
+input:focus-visible,select:focus-visible,.btn:focus-visible,.tabs button:focus-visible{outline:2px solid var(--rose2);outline-offset:2px}
+</style></head><body>
+<header><h1>ELFART NAIL</h1><button class="btn g" id="out" hidden>Çıkış</button></header>
+<main>
+<div id="login" class="card"><h2>Yönetici girişi</h2>
+<label for="u">Kullanıcı adı</label><input id="u" autocomplete="username" value="elfart">
+<label for="p">Şifre</label><input id="p" type="password" autocomplete="current-password">
+<button class="btn w" id="go">Giriş yap</button></div>
+<div id="app" hidden>
+<div class="tabs" id="tabs"><button data-t="ap" class="on">Randevular</button><button data-t="cu">Müşteriler</button><button data-t="pr">Ödüller</button><button data-t="wn">Kazanılanlar</button></div>
+<div id="v"></div></div>
+</main><div id="toast"></div>
+<script>
+const C={URL:'https://dicimhifkdwmnjhtiuug.supabase.co',KEY:'sb_publishable_-TxpMrDFhnJKFJgqhoHtwA_PQUzLbVl'};
+const $=s=>document.querySelector(s),H={apikey:C.KEY,'Content-Type':'application/json'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function rpc(fn,a={}){const r=await fetch(C.URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:H,body:JSON.stringify(a)});
+ const j=await r.json().catch(()=>null);if(!r.ok)throw new Error((j&&j.message)||'Bir hata oluştu');return j}
+let T=sessionStorage.getItem('at'),tab='ap';
+const tz='Europe/Istanbul',toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),3500)},
+ dt=i=>new Date(i).toLocaleString('tr-TR',{timeZone:tz,day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}),
+ dd=i=>new Date(i).toLocaleDateString('tr-TR',{timeZone:tz,day:'numeric',month:'short',year:'numeric'}),
+ today=()=>new Date().toLocaleDateString('sv',{timeZone:tz}),
+ plus=n=>new Date(Date.now()+n*864e5).toLocaleDateString('sv',{timeZone:tz});
+let from=today(),to=plus(7);
+function show(){const on=!!T;$('#login').hidden=on;$('#app').hidden=!on;$('#out').hidden=!on;if(on)render()}
+$('#go').onclick=async()=>{const b=$('#go');b.disabled=true;try{const t=await rpc('admin_login',{p_username:$('#u').value,p_password:$('#p').value});
+ if(!t)throw new Error('Kullanıcı adı veya şifre hatalı');T=t;sessionStorage.setItem('at',t);$('#p').value='';show()}catch(e){toast(e.message)}b.disabled=false};
+$('#out').onclick=()=>{T=null;sessionStorage.removeItem('at');show()};
+$('#tabs').onclick=e=>{const t=e.target.dataset.t;if(!t)return;tab=t;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));render()};
+async function call(fn,a){try{const r=await rpc(fn,{p_token:T,...a});return r===undefined?true:r}catch(e){if(/Yetkisiz/.test(e.message)){T=null;sessionStorage.removeItem('at');show();toast('Oturum süresi doldu, tekrar giriş yapın')}else toast(e.message);return null}}
+async function render(){const v=$('#v');v.innerHTML='<p class="mut">Yükleniyor…</p>';({ap:vAp,cu:vCu,pr:vPr,wn:vWn})[tab]()}
+const L={scheduled:['Bekleniyor',''],completed:['Tamamlandı','ok'],cancelled:['İptal','bad'],no_show:['Gelmedi','bad']};
+async function vAp(){const a=await call('admin_list_appointments',{p_from:from,p_to:to});if(!a)return;
+ $('#v').innerHTML=`<div class="dr"><div><label for="f">Başlangıç</label><input type="date" id="f" value="${from}"></div><div><label for="t">Bitiş</label><input type="date" id="t" value="${to}"></div><button class="btn" id="ok">Göster</button></div>`+
+ (a.length?a.map(x=>{const s=L[x.status],n=new Date(x.starts_at).toLocaleTimeString('tr-TR',{timeZone:tz,hour:'2-digit',minute:'2-digit'}),
+  msg=encodeURIComponent(`Merhaba! 🤍 ${dd(x.starts_at)} tarihinde saat ${n}’te ELFART NAIL’deki tırnak randevunuzu hatırlatırız. Sizi bekliyoruz! ✨`);
+  return `<div class="card"><div class="top"><div><b>${dt(x.starts_at)}</b> · ${esc(x.service)}<br>${esc(x.customer)} <small>${esc(x.phone)}</small></div><span class="tag ${s[1]}">${s[0]}</span></div>`+
+  (x.status=='scheduled'?`<div class="acts"><button class="btn" data-a="done" data-id="${x.id}">Tamamlandı</button><button class="btn g" data-a="no_show" data-id="${x.id}">Gelmedi</button><button class="btn r" data-a="cancelled" data-id="${x.id}">İptal</button><a class="btn g" style="text-decoration:none" href="https://wa.me/90${esc(x.phone)}?text=${msg}" target="_blank" rel="noopener">WhatsApp hatırlat</a></div>`:'')+`</div>`}).join(''):'<p class="mut">Bu tarihlerde randevu yok.</p>');
+ $('#ok').onclick=()=>{from=$('#f').value;to=$('#t').value;vAp()};
+ $('#v').onclick=async e=>{const id=e.target.dataset.id,ac=e.target.dataset.a;if(!id||!ac)return;
+  if(ac=='done'){const r=await call('admin_complete_appointment',{p_id:id});if(r)toast(r.spin_earned?'Damga eklendi. Müşteri sürpriz hakkı kazandı 🎁':`Damga eklendi (toplam ${r.stamps})`)}
+  else{if(!confirm('Emin misin? Bu randevuya damga verilmez.'))return;await call('admin_set_status',{p_id:id,p_status:ac})}vAp()}}
+async function vCu(){const c=await call('admin_list_customers');if(!c)return;
+ $('#v').innerHTML=`<p class="mut">Toplam ${c.length} müşteri</p>`+c.map(x=>`<div class="card"><div class="top"><div><b>${esc(x.full_name)}</b><br><small>${esc(x.phone)} · Kayıt: ${dd(x.created_at)}</small></div><div style="text-align:right">${x.stamps} damga<br><small>${x.appointments} randevu</small></div></div><div class="acts"><button class="btn g" data-a="add" data-id="${x.id}">+ Damga</button><button class="btn g" data-a="rem" data-id="${x.id}">− Damga</button></div></div>`).join('');
+ $('#v').onclick=async e=>{const id=e.target.dataset.id,ac=e.target.dataset.a;if(!id)return;
+  if(ac=='add'&&confirm('Bu müşteriye elle 1 damga eklensin mi?'))await call('admin_add_stamp',{p_customer_id:id});
+  if(ac=='rem'&&confirm('Bu müşterinin son damgası silinsin mi?'))await call('admin_remove_stamp',{p_customer_id:id});vCu()}}
+async function vPr(){const p=await call('admin_list_prizes');if(!p)return;
+ const sum=p.filter(x=>x.active).reduce((s,x)=>s+x.weight,0)||1;
+ const row=x=>`<div class="card" data-id="${x.id??''}"><label>Ödül adı</label><input class="n" value="${esc(x.name)}">
+ <div class="grid"><div><label>Ağırlık${x.id?` (≈%${(x.active?x.weight/sum*100:0).toFixed(1)})`:''}</label><input class="w" type="number" min="0" value="${x.weight}"></div><div><label>Geçerlilik (gün)</label><input class="d" type="number" min="1" value="${x.validity_days}"></div>
+ <div><label>Stok (boş = sınırsız)</label><input class="s" type="number" min="0" value="${x.stock??''}"></div><div><label>Görsel adresi</label><input class="i" value="${esc(x.image_url||'')}"></div></div>
+ <label style="display:flex;gap:8px;align-items:center"><input class="a" type="checkbox" style="width:auto" ${x.active?'checked':''}> Çarkta aktif</label>
+ <div class="acts"><button class="btn" data-a="save">Kaydet</button>${x.id?'<button class="btn r" data-a="del">Sil</button>':''}</div></div>`;
+ $('#v').innerHTML=`<p class="mut">Ağırlık ne kadar yüksekse ödül o kadar sık çıkar.</p>`+row({name:'',weight:5,validity_days:30,stock:null,active:true,image_url:''}).replace('Ödül adı','Yeni ödül ekle · Ödül adı')+p.map(row).join('');
+ $('#v').onclick=async e=>{const a=e.target.dataset.a;if(!a)return;const c=e.target.closest('.card'),id=c.dataset.id?+c.dataset.id:null;
+  if(a=='del'){if(confirm('Ödül silinsin mi? Kazananların geçmişi korunur.')){await call('admin_delete_prize',{p_id:id});vPr()}return}
+  const nm=c.querySelector('.n').value.trim();if(!nm)return toast('Ödül adı gerekli');
+  const s=c.querySelector('.s').value;const r=await call('admin_upsert_prize',{p_id:id,p_name:nm,p_image_url:c.querySelector('.i').value||null,p_weight:+c.querySelector('.w').value,p_validity_days:+c.querySelector('.d').value,p_stock:s===''?null:+s,p_active:c.querySelector('.a').checked});
+  if(r){toast('Kaydedildi');vPr()}}}
+async function vWn(){const w=await call('admin_list_wins');if(!w)return;
+ $('#v').innerHTML=w.length?w.map(x=>{const exp=new Date(x.expires_at)<new Date(),st=x.used_at?['Kullanıldı','ok']:exp?['Süresi doldu','bad']:['Bekliyor',''];
+  return `<div class="card"><div class="top"><div><b>${esc(x.prize_name)}</b><br>${esc(x.customer)} <small>${esc(x.phone)}</small><br><small>Kazanıldı: ${dd(x.won_at)} · Son: ${dd(x.expires_at)}</small></div><span class="tag ${st[1]}">${st[0]}</span></div>${!x.used_at&&!exp?`<div class="acts"><button class="btn" data-id="${x.id}">Kullanıldı işaretle</button></div>`:''}</div>`}).join(''):'<p class="mut">Henüz kazanılan ödül yok.</p>';
+ $('#v').onclick=async e=>{const id=e.target.dataset.id;if(!id||!confirm('Ödül kullanıldı olarak işaretlensin mi? Geri alınamaz.'))return;await call('admin_mark_prize_used',{p_win_id:id});vWn()}}
+show();
+</script></body></html>
