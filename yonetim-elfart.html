@@ -66,11 +66,24 @@ async function call(fn,a){try{const r=await rpc(fn,{p_token:T,...a});return r===
 async function render(){const v=$('#v');v.innerHTML='<p class="mut">Yükleniyor…</p>';({ap:vAp,cu:vCu,pr:vPr,wn:vWn})[tab]()}
 const L={scheduled:['Bekleniyor',''],completed:['Tamamlandı','ok'],cancelled:['İptal','bad'],no_show:['Gelmedi','bad']};
 async function vAp(){const a=await call('admin_list_appointments',{p_from:from,p_to:to});if(!a)return;
- $('#v').innerHTML=`<div class="dr"><div><label for="f">Başlangıç</label><input type="date" id="f" value="${from}"></div><div><label for="t">Bitiş</label><input type="date" id="t" value="${to}"></div><button class="btn" id="ok">Göster</button></div>`+
+ $('#v').innerHTML=`<button class="btn" id="addB" style="margin-bottom:10px">＋ Randevu ekle</button><div id="addF" hidden></div><div class="dr"><div><label for="f">Başlangıç</label><input type="date" id="f" value="${from}"></div><div><label for="t">Bitiş</label><input type="date" id="t" value="${to}"></div><button class="btn" id="ok">Göster</button></div>`+
  (a.length?a.map(x=>{const s=L[x.status],n=new Date(x.starts_at).toLocaleTimeString('tr-TR',{timeZone:tz,hour:'2-digit',minute:'2-digit'}),
   msg=encodeURIComponent(`Merhaba! 🤍 ${dd(x.starts_at)} tarihinde saat ${n}’te ELFART NAIL’deki tırnak randevunuzu hatırlatırız. Sizi bekliyoruz! ✨`);
   return `<div class="card"><div class="top"><div><b>${dt(x.starts_at)}</b> · ${esc(x.service)}<br>${esc(x.customer)} <small>${esc(x.phone)}</small></div><span class="tag ${s[1]}">${s[0]}</span></div>`+
   (x.status=='scheduled'?`<div class="acts"><button class="btn" data-a="done" data-id="${x.id}">Tamamlandı</button><button class="btn g" data-a="no_show" data-id="${x.id}">Gelmedi</button><button class="btn r" data-a="cancelled" data-id="${x.id}">İptal</button><a class="btn g" style="text-decoration:none" href="https://wa.me/90${esc(x.phone)}?text=${msg}" target="_blank" rel="noopener">WhatsApp hatırlat</a></div>`:'')+`</div>`}).join(''):'<p class="mut">Bu tarihlerde randevu yok.</p>');
+ $('#addB').onclick=async()=>{const f=$('#addF');if(!f.hidden){f.hidden=true;return}
+ const [cs,sv]=await Promise.all([call('admin_list_customers'),fetch(C.URL+'/rest/v1/services?select=id,name,duration_min&active=eq.true&order=id',{headers:H}).then(r=>r.json())]);if(!cs)return;
+ f.innerHTML=`<div class="card"><label>Müşteri</label><select id="mc"><option value="">Yeni müşteri…</option>${cs.map(c=>`<option value="${c.id}">${esc(c.full_name)} · ${esc(c.phone)}</option>`).join('')}</select>
+ <div id="nc"><label>Ad soyad</label><input id="mn"><label>Telefon</label><input id="mp" type="tel" inputmode="tel" placeholder="05xx xxx xx xx"><label>Geçici şifre (4-6 rakam, müşteriye söyle)</label><input id="mk" inputmode="numeric" maxlength="6"></div>
+ <label>Hizmet</label><select id="ms">${sv.map(s=>`<option value="${s.id}">${esc(s.name)} (${s.duration_min} dk)</option>`).join('')}</select>
+ <div class="grid"><div><label>Tarih</label><input type="date" id="md" value="${today()}"></div><div><label>Saat</label><input type="time" id="mt" value="10:00"></div></div>
+ <button class="btn w" id="mgo">Randevuyu ekle</button></div>`;f.hidden=false;
+ $('#mc').onchange=()=>{$('#nc').hidden=!!$('#mc').value};
+ $('#mgo').onclick=async()=>{const b=$('#mgo');b.disabled=true;let cid=$('#mc').value;
+  if(!cid)cid=await call('admin_add_customer',{p_name:$('#mn').value,p_phone:$('#mp').value,p_pin:$('#mk').value});
+  if(cid){const r=await call('admin_create_appointment',{p_customer_id:cid,p_service_id:+$('#ms').value,p_starts:$('#md').value+'T'+$('#mt').value+':00+03:00'});
+   if(r){toast('Randevu eklendi');from=$('#md').value<from?$('#md').value:from;vAp();return}}
+  b.disabled=false}};
  $('#ok').onclick=()=>{from=$('#f').value;to=$('#t').value;vAp()};
  $('#v').onclick=async e=>{const id=e.target.dataset.id,ac=e.target.dataset.a;if(!id||!ac)return;
   if(ac=='done'){const r=await call('admin_complete_appointment',{p_id:id});if(r)toast(r.spin_earned?'Damga eklendi. Müşteri sürpriz hakkı kazandı 🎁':`Damga eklendi (toplam ${r.stamps})`)}

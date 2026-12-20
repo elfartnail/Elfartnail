@@ -4,7 +4,7 @@
 <title>ELFART NAIL</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fbf7f3;--nude:#ecdccf;--pow:#f4e4e0;--rose:#d8a9a3;--rose2:#b5827c;--ink:#55453e;--mut:#9b8b82}
+:root{--bg:#fdf6f2;--nude:#f1d9d2;--pow:#fbe4e4;--rose:#e79aa6;--rose2:#bd4d6a;--ink:#55453e;--mut:#9b8b82}
 *{box-sizing:border-box}
 body{margin:0;font-family:Jost,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
 h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;margin:0}
@@ -55,6 +55,39 @@ input,select{width:100%;padding:12px;font:inherit;border:1px solid var(--nude);b
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(90px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;transition:.3s;z-index:20;max-width:90%;text-align:center}
 #toast.on{transform:translateX(-50%)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+body{background:linear-gradient(180deg,#fdf3f0 0%,#fbf7f3 40%,#f9ece8 100%)}
+.hero{background:radial-gradient(circle at 15% 20%,#f9c9c4 0,transparent 45%),radial-gradient(circle at 85% 10%,#f6dcc0 0,transparent 40%),linear-gradient(180deg,#f4d3cf,#fbf1ec);padding-bottom:50px}
+.hero h1{color:#8a4b52}.hero p{color:#b0626e}
+nav a{background:#fff;border-color:#f0c4c4;color:#8a4b52;font-weight:500}
+nav a:nth-child(2){background:#f7d3d0}nav a:nth-child(3){background:#f5e0c8}nav a:nth-child(4){background:#e9d6ea}
+section>h2{color:#8a4b52}
+section>h2:after{content:"";display:block;width:46px;height:3px;margin-top:6px;border-radius:3px;background:linear-gradient(90deg,#d77c8a,#e8b77a)}
+.card{border:1px solid #f1d6d0;border-top:3px solid #e3a3a8;box-shadow:0 6px 18px rgba(181,100,111,.08)}
+#svcList .row{align-items:center;border-bottom:1px dashed #f1d6d0}
+#svcList .row b{color:#b5646f;white-space:nowrap}
+.btn{background:linear-gradient(135deg,#dd8c97,#b5646f);box-shadow:0 4px 12px rgba(181,100,111,.3)}
+.btn.ghost{background:#f8e3df;color:#8a4b52;box-shadow:none}
+.tabs .on{background:#f7d3d0;border-color:#dd8c97}
+.sl.on{background:linear-gradient(135deg,#dd8c97,#b5646f);border-color:#b5646f}
+.loy{background:linear-gradient(135deg,#f7cfcf,#f6e0c9 60%,#ecd6ec);border:0}
+.loy h3{color:#8a4b52}
+.st.on{background:linear-gradient(135deg,#e58a9b,#c4607a);color:#fff;border-color:#c4607a}
+.tag.ok{background:#d9efd6}
+
+.hero{background:linear-gradient(160deg,#f9c9c7 0%,#fbe0d6 45%,#f1e4f6 100%)}
+.hero h1{color:#8f3a52}
+nav a{border-color:#f3b9c2;color:#8f3a52}
+section>h2{color:#8f3a52}
+section>h2:after{content:"";display:block;width:46px;height:3px;border-radius:3px;background:linear-gradient(90deg,#e79aa6,#f3c58f);margin-top:6px}
+.card{border-color:#f6d6d6;box-shadow:0 6px 18px rgba(189,77,106,.08)}
+.btn{background:linear-gradient(135deg,#d9708a,#bd4d6a)}
+.btn.ghost{background:#fbe0e5;color:#8f3a52}
+.loy{background:linear-gradient(135deg,#f8c8cf,#f6d9b8 55%,#e6d4f2)}
+.st.on{background:linear-gradient(135deg,#ef8ea3,#d9708a);color:#fff;border-color:#bd4d6a}
+.row b{color:#bd4d6a}
+.tabs .on{background:#fbe0e5}
+.sl.on{background:linear-gradient(135deg,#d9708a,#bd4d6a)}
 </style></head><body>
 <header class="hero"><h1>ELFART NAIL</h1><p>Tırnaklarınıza özenle</p>
 <nav><a href="#hizmetler">Hizmetler</a><a href="#randevu">Randevu</a><a href="#hesap">Kartım</a><a href="#iletisim">İletişim</a></nav></header>
@@ -89,7 +122,7 @@ input,select{width:100%;padding:12px;font:inherit;border:1px solid var(--nude);b
 <div id="modal"><div class="mbox" id="mbox"></div></div><div id="toast"></div>
 <script>
 const C={URL:'https://dicimhifkdwmnjhtiuug.supabase.co',KEY:'sb_publishable_-TxpMrDFhnJKFJgqhoHtwA_PQUzLbVl',
- /* İletişim bilgilerini buraya yaz */ TELEFON:'05537017870',WHATSAPP:'905537017870',INSTAGRAM:'elfart.nail',ADRES:''};
+ /* İletişim bilgilerini buraya yaz */ TELEFON:'05537017870',WHATSAPP:'905537017870',INSTAGRAM:'elfart.nail',ADRES:'Karacami Mh. HATAY/Payas'};
 const $=s=>document.querySelector(s),H={apikey:C.KEY,'Content-Type':'application/json'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function rpc(fn,a={}){const r=await fetch(C.URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:H,body:JSON.stringify(a)});
@@ -99,8 +132,9 @@ function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setT
 const tz='Europe/Istanbul',fmt=i=>new Date(i).toLocaleString('tr-TR',{timeZone:tz,day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}),
  hm=i=>new Date(i).toLocaleTimeString('tr-TR',{timeZone:tz,hour:'2-digit',minute:'2-digit'}),
  day=i=>new Date(i).toLocaleDateString('tr-TR',{timeZone:tz,day:'numeric',month:'long',year:'numeric'});
+const ic=n=>/protez/i.test(n)?'💅':/jel/i.test(n)?'✨':/kalıcı/i.test(n)?'🎨':/nail art/i.test(n)?'🌸':/kaş|bıyık/i.test(n)?'🪞':'🤍';
 async function loadSvc(){try{const r=await fetch(C.URL+'/rest/v1/services?select=*&active=eq.true&order=id',{headers:H});const s=await r.json();
- $('#svcList').innerHTML=s.map(x=>`<div class="row"><span>${esc(x.name)} <small>${x.duration_min} dk</small></span><b>${Number(x.price)>0?esc(x.price)+' ₺':'Fiyat için sorun'}</b></div>`).join('');
+ $('#svcList').innerHTML=s.map(x=>`<div class="row"><span>${ic(x.name)} ${esc(x.name)} <small>${x.duration_min} dk</small></span><b>${Number(x.price)>0?Number(x.price).toLocaleString('tr-TR')+' ₺':'Fiyat için sorun'}</b></div>`).join('');
  $('#svcSel').innerHTML=s.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}catch(e){$('#svcList').textContent='Hizmetler yüklenemedi, sayfayı yenileyin.'}}
 function mode(r){reg=r;$('#tReg').classList.toggle('on',r);$('#tLogin').classList.toggle('on',!r);$('#regOnly').hidden=!r;$('#regChk').hidden=!r;$('#authBtn').textContent=r?'Kayıt ol':'Giriş yap'}
 $('#tReg').onclick=()=>mode(true);$('#tLogin').onclick=()=>mode(false);
@@ -136,10 +170,10 @@ $('#bookBtn').onclick=async()=>{if(!tok){toast('Randevu için önce giriş yap v
 const M=h=>{$('#mbox').innerHTML=h;$('#modal').classList.add('on')},closeM=()=>{$('#modal').classList.remove('on');account()};
 function result(r){return `<div style="font-size:54px">🎉</div><div class="win">Tebrikler! 🎁<br>ELFART NAIL sürprizinden<br><b>${esc(r.prize_name)}</b> kazandın!</div><small>Son kullanım: ${day(r.expires_at)}</small><button class="btn" onclick="closeM()">Harika!</button>`}
 $('#goWheel').onclick=async()=>{let items;try{items=await rpc('get_wheel_prizes')}catch(e){return toast(e.message)}
- M(`<h2>Ödül çarkı</h2><div class="wrap"><canvas id="cv" width="320" height="320"></canvas></div><button class="btn" id="spin">Çevir</button>`);
- const cv=$('#cv'),x=cv.getContext('2d'),n=items.length,a=2*Math.PI/n,R=160,cols=['#f4dcd6','#ecdccf','#e9c7c1','#f8eee6'];
+ M(`<h2>Ödül çarkı</h2><p class="mut">Ne çıkacağı sürpriz! 🎁</p><div class="wrap"><canvas id="cv" width="320" height="320"></canvas></div><button class="btn" id="spin">Çevir</button>`);
+ const cv=$('#cv'),x=cv.getContext('2d'),n=items.length,a=2*Math.PI/n,R=160,cols=['#f7b7c4','#f9d5a7','#d9c2f0','#bfe3d6'],wi=['🎁','💎','✨','🌸','💅','🎀'];
  items.forEach((p,i)=>{x.beginPath();x.moveTo(R,R);x.arc(R,R,R-4,i*a-Math.PI/2,(i+1)*a-Math.PI/2);x.fillStyle=cols[i%4];x.fill();x.strokeStyle='#fff';x.lineWidth=2;x.stroke();
-  x.save();x.translate(R,R);x.rotate((i+.5)*a-Math.PI/2);x.fillStyle='#55453e';x.font='12px Jost,sans-serif';x.textAlign='right';x.fillText(p.name.length>20?p.name.slice(0,19)+'…':p.name,R-14,4);x.restore()});
+  x.save();x.translate(R,R);x.rotate((i+.5)*a-Math.PI/2);x.font='26px serif';x.textAlign='center';x.fillText(wi[i%wi.length],R-50,9);x.restore()});
  $('#spin').onclick=async()=>{$('#spin').disabled=true;try{const r=await rpc('spin_wheel',{p_token:tok});let i=items.findIndex(p=>p.id==r.prize_id);if(i<0)i=0;
   cv.style.transition='transform 5s cubic-bezier(.15,.7,.1,1)';cv.style.transform=`rotate(${360*6-(i+.5)*360/n}deg)`;setTimeout(()=>M(result(r)),5600)}catch(e){toast(e.message);closeM()}}};
 $('#modal').onclick=e=>{if(e.target.id=='modal'&&!document.querySelector('#spin:disabled')&&!document.querySelector('#bx'))closeM()};
