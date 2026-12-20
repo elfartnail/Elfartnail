@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>ELFART NAIL · Yönetim</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&family=Cinzel+Decorative:wght@700&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fbf7f3;--nude:#ecdccf;--pow:#f4e4e0;--rose:#d8a9a3;--rose2:#b5827c;--ink:#55453e;--mut:#9b8b82}
 *{box-sizing:border-box}
@@ -33,6 +33,7 @@ a{color:var(--rose2)}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(90px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;transition:.3s;z-index:9;max-width:90%;text-align:center}
 #toast.on{transform:translateX(-50%)}
 input:focus-visible,select:focus-visible,.btn:focus-visible,.tabs button:focus-visible{outline:2px solid var(--rose2);outline-offset:2px}
+header h1{font-family:'Cinzel Decorative',serif;font-size:20px;letter-spacing:.08em;background:linear-gradient(110deg,#8a5a12 0%,#c99a2e 22%,#f0d27a 40%,#b98a24 55%,#8a5a12 70%,#d9ac45 85%,#8a5a12 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 </style></head><body>
 <header><h1>ELFART NAIL</h1><button class="btn g" id="out" hidden>Çıkış</button></header>
 <main>
@@ -41,7 +42,7 @@ input:focus-visible,select:focus-visible,.btn:focus-visible,.tabs button:focus-v
 <label for="p">Şifre</label><input id="p" type="password" autocomplete="current-password">
 <button class="btn w" id="go">Giriş yap</button></div>
 <div id="app" hidden>
-<div class="tabs" id="tabs"><button data-t="ap" class="on">Randevular</button><button data-t="cu">Müşteriler</button><button data-t="pr">Ödüller</button><button data-t="wn">Kazanılanlar</button></div>
+<div class="tabs" id="tabs"><button data-t="ap" class="on">Randevular</button><button data-t="cu">Müşteriler</button><button data-t="pr">Ödüller</button><button data-t="wn">Kazanılanlar</button><button data-t="st">Ayarlar</button></div>
 <div id="v"></div></div>
 </main><div id="toast"></div>
 <script>
@@ -63,14 +64,14 @@ $('#go').onclick=async()=>{const b=$('#go');b.disabled=true;try{const t=await rp
 $('#out').onclick=()=>{T=null;sessionStorage.removeItem('at');show()};
 $('#tabs').onclick=e=>{const t=e.target.dataset.t;if(!t)return;tab=t;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));render()};
 async function call(fn,a){try{const r=await rpc(fn,{p_token:T,...a});return r===undefined?true:r}catch(e){if(/Yetkisiz/.test(e.message)){T=null;sessionStorage.removeItem('at');show();toast('Oturum süresi doldu, tekrar giriş yapın')}else toast(e.message);return null}}
-async function render(){const v=$('#v');v.innerHTML='<p class="mut">Yükleniyor…</p>';({ap:vAp,cu:vCu,pr:vPr,wn:vWn})[tab]()}
+async function render(){const v=$('#v');v.innerHTML='<p class="mut">Yükleniyor…</p>';({ap:vAp,cu:vCu,pr:vPr,wn:vWn,st:vSt})[tab]()}
 const L={scheduled:['Bekleniyor',''],completed:['Tamamlandı','ok'],cancelled:['İptal','bad'],no_show:['Gelmedi','bad']};
 async function vAp(){const a=await call('admin_list_appointments',{p_from:from,p_to:to});if(!a)return;
  $('#v').innerHTML=`<button class="btn" id="addB" style="margin-bottom:10px">＋ Randevu ekle</button><div id="addF" hidden></div><div class="dr"><div><label for="f">Başlangıç</label><input type="date" id="f" value="${from}"></div><div><label for="t">Bitiş</label><input type="date" id="t" value="${to}"></div><button class="btn" id="ok">Göster</button></div>`+
  (a.length?a.map(x=>{const s=L[x.status],n=new Date(x.starts_at).toLocaleTimeString('tr-TR',{timeZone:tz,hour:'2-digit',minute:'2-digit'}),
   msg=encodeURIComponent(`Merhaba! 🤍 ${dd(x.starts_at)} tarihinde saat ${n}’te ELFART NAIL’deki tırnak randevunuzu hatırlatırız. Sizi bekliyoruz! ✨`);
   return `<div class="card"><div class="top"><div><b>${dt(x.starts_at)}</b> · ${esc(x.service)}<br>${esc(x.customer)} <small>${esc(x.phone)}</small></div><span class="tag ${s[1]}">${s[0]}</span></div>`+
-  (x.status=='scheduled'?`<div class="acts"><button class="btn" data-a="done" data-id="${x.id}">Tamamlandı</button><button class="btn g" data-a="no_show" data-id="${x.id}">Gelmedi</button><button class="btn r" data-a="cancelled" data-id="${x.id}">İptal</button><a class="btn g" style="text-decoration:none" href="https://wa.me/90${esc(x.phone)}?text=${msg}" target="_blank" rel="noopener">WhatsApp hatırlat</a></div>`:'')+`</div>`}).join(''):'<p class="mut">Bu tarihlerde randevu yok.</p>');
+  (x.status=='scheduled'?`<div class="acts"><button class="btn" data-a="done" data-id="${x.id}">Tamamlandı</button><button class="btn g" data-a="no_show" data-id="${x.id}">Gelmedi</button><button class="btn r" data-a="cancelled" data-id="${x.id}">İptal</button><button class="btn g" data-a="mv" data-id="${x.id}">Saati değiştir</button><a class="btn g" style="text-decoration:none" href="https://wa.me/90${esc(x.phone)}?text=${msg}" target="_blank" rel="noopener">WhatsApp hatırlat</a></div><div class="mvf acts" hidden><input type="datetime-local" class="mvi" style="flex:1"><button class="btn" data-a="mvgo" data-id="${x.id}">Kaydet</button></div>`:'')+`</div>`}).join(''):'<p class="mut">Bu tarihlerde randevu yok.</p>');
  $('#addB').onclick=async()=>{const f=$('#addF');if(!f.hidden){f.hidden=true;return}
  const [cs,sv]=await Promise.all([call('admin_list_customers'),fetch(C.URL+'/rest/v1/services?select=id,name,duration_min&active=eq.true&order=id',{headers:H}).then(r=>r.json())]);if(!cs)return;
  f.innerHTML=`<div class="card"><label>Müşteri</label><select id="mc"><option value="">Yeni müşteri…</option>${cs.map(c=>`<option value="${c.id}">${esc(c.full_name)} · ${esc(c.phone)}</option>`).join('')}</select>
@@ -86,6 +87,8 @@ async function vAp(){const a=await call('admin_list_appointments',{p_from:from,p
   b.disabled=false}};
  $('#ok').onclick=()=>{from=$('#f').value;to=$('#t').value;vAp()};
  $('#v').onclick=async e=>{const id=e.target.dataset.id,ac=e.target.dataset.a;if(!id||!ac)return;
+  if(ac=='mv'){const f=e.target.closest('.card').querySelector('.mvf');f.hidden=!f.hidden;return}
+  if(ac=='mvgo'){const v=e.target.closest('.card').querySelector('.mvi').value;if(!v)return toast('Yeni tarih ve saati seçin');const r=await call('admin_move_appointment',{p_id:id,p_starts:v+':00+03:00'});if(r){toast('Randevu saati değiştirildi');vAp()}return}
   if(ac=='done'){const r=await call('admin_complete_appointment',{p_id:id});if(r)toast(r.spin_earned?'Damga eklendi. Müşteri sürpriz hakkı kazandı 🎁':`Damga eklendi (toplam ${r.stamps})`)}
   else{if(!confirm('Emin misin? Bu randevuya damga verilmez.'))return;await call('admin_set_status',{p_id:id,p_status:ac})}vAp()}}
 async function vCu(){const c=await call('admin_list_customers');if(!c)return;
@@ -106,6 +109,27 @@ async function vPr(){const p=await call('admin_list_prizes');if(!p)return;
   const nm=c.querySelector('.n').value.trim();if(!nm)return toast('Ödül adı gerekli');
   const s=c.querySelector('.s').value;const r=await call('admin_upsert_prize',{p_id:id,p_name:nm,p_image_url:c.querySelector('.i').value||null,p_weight:+c.querySelector('.w').value,p_validity_days:+c.querySelector('.d').value,p_stock:s===''?null:+s,p_active:c.querySelector('.a').checked});
   if(r){toast('Kaydedildi');vPr()}}}
+
+const DN=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
+async function vSt(){const [sv,hr,cl]=await Promise.all([call('admin_list_services'),call('admin_get_hours'),call('admin_list_closed')]);if(!sv||!hr||!cl)return;
+ const srow=x=>`<div class="card" data-sid="${x.id??''}"><label>Hizmet adı${x.id?'':' (yeni hizmet ekle)'}</label><input class="sn" value="${esc(x.name)}">
+ <div class="grid"><div><label>Fiyat (₺)</label><input class="sp" type="number" min="0" value="${x.price}"></div><div><label>Süre (dk)</label><input class="sd" type="number" min="5" step="5" value="${x.duration_min}"></div></div>
+ <label style="display:flex;gap:8px;align-items:center"><input class="sa" type="checkbox" style="width:auto" ${x.active?'checked':''}> Sitede göster</label>
+ <div class="acts"><button class="btn" data-a="ssave">Kaydet</button>${x.id?'<button class="btn r" data-a="sdel">Sil</button>':''}</div></div>`;
+ const hrow=h=>`<div class="card" data-wd="${h.weekday}"><div class="top"><b>${DN[h.weekday]}</b><label style="display:flex;gap:6px;align-items:center;margin:0"><input class="ho" type="checkbox" style="width:auto" ${h.is_open?'checked':''}> Açık</label></div><div class="grid"><div><label>Açılış</label><input class="ha" type="time" value="${h.open_time.slice(0,5)}"></div><div><label>Kapanış</label><input class="hc" type="time" value="${h.close_time.slice(0,5)}"></div></div><div class="acts"><button class="btn" data-a="hsave">Kaydet</button></div></div>`;
+ const hm=i=>new Date(i).toLocaleTimeString('tr-TR',{timeZone:tz,hour:'2-digit',minute:'2-digit'});
+ $('#v').innerHTML=`<h2>Hizmetler ve fiyatlar</h2>`+srow({name:'',price:0,duration_min:60,active:true})+sv.map(srow).join('')
+ +`<h2 style="margin-top:22px">Çalışma saatleri</h2>`+[1,2,3,4,5,6,0].map(d=>hrow(hr.find(h=>h.weekday==d))).join('')
+ +`<h2 style="margin-top:22px">Kapalı gün ve saatler</h2><div class="card"><p class="mut" style="margin:0">Müsait olmadığın tarih ve saatleri kapat, müşteriler o saatlere randevu alamaz. Daha önce alınmış randevular iptal olmaz.</p><div class="grid"><div><label>Tarih</label><input type="date" id="cd" value="${today()}"></div><div><label>Neden (isteğe bağlı)</label><input id="cr"></div><div><label>Başlangıç saati</label><input type="time" id="cs" value="10:00"></div><div><label>Bitiş saati</label><input type="time" id="ce" value="19:00"></div></div><div class="acts"><button class="btn" data-a="cadd">Kapat</button></div></div>`
+ +(cl.length?cl.map(c=>`<div class="card top"><div><b>${dt(c.starts_at)}</b> – ${hm(c.ends_at)}<br><small>${esc(c.reason||'')}</small></div><button class="btn r" data-a="cdel" data-id="${c.id}">Tekrar aç</button></div>`).join(''):'<p class="mut">Kapalı zaman yok.</p>');
+ $('#v').onclick=async e=>{const k=e.target.dataset.a;if(!k)return;const c=e.target.closest('.card');
+  if(k=='ssave'){const nm=c.querySelector('.sn').value.trim();if(!nm)return toast('Hizmet adı gerekli');
+   const r=await call('admin_upsert_service',{p_id:c.dataset.sid?+c.dataset.sid:null,p_name:nm,p_price:+c.querySelector('.sp').value,p_duration:+c.querySelector('.sd').value,p_active:c.querySelector('.sa').checked});if(r){toast('Kaydedildi');vSt()}}
+  if(k=='sdel'&&confirm('Hizmet silinsin mi?')){const r=await call('admin_delete_service',{p_id:+c.dataset.sid});if(r){toast('Silindi');vSt()}}
+  if(k=='hsave'){const r=await call('admin_set_hours',{p_weekday:+c.dataset.wd,p_is_open:c.querySelector('.ho').checked,p_open:c.querySelector('.ha').value,p_close:c.querySelector('.hc').value});if(r)toast('Kaydedildi')}
+  if(k=='cadd'){const d=$('#cd').value,s1=$('#cs').value,e1=$('#ce').value;if(!d||!s1||!e1||e1<=s1)return toast('Tarih ve geçerli saat aralığı seçin');
+   const r=await call('admin_add_closed',{p_starts:`${d}T${s1}:00+03:00`,p_ends:`${d}T${e1}:00+03:00`,p_reason:$('#cr').value||null});if(r){toast('Kapatıldı');vSt()}}
+  if(k=='cdel'){const r=await call('admin_delete_closed',{p_id:+e.target.dataset.id});if(r){toast('Tekrar açıldı');vSt()}}}}
 async function vWn(){const w=await call('admin_list_wins');if(!w)return;
  $('#v').innerHTML=w.length?w.map(x=>{const exp=new Date(x.expires_at)<new Date(),st=x.used_at?['Kullanıldı','ok']:exp?['Süresi doldu','bad']:['Bekliyor',''];
   return `<div class="card"><div class="top"><div><b>${esc(x.prize_name)}</b><br>${esc(x.customer)} <small>${esc(x.phone)}</small><br><small>Kazanıldı: ${dd(x.won_at)} · Son: ${dd(x.expires_at)}</small></div><span class="tag ${st[1]}">${st[0]}</span></div>${!x.used_at&&!exp?`<div class="acts"><button class="btn" data-id="${x.id}">Kullanıldı işaretle</button></div>`:''}</div>`}).join(''):'<p class="mut">Henüz kazanılan ödül yok.</p>';
