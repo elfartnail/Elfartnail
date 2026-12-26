@@ -92,10 +92,12 @@ async function vAp(){const a=await call('admin_list_appointments',{p_from:from,p
   if(ac=='done'){const r=await call('admin_complete_appointment',{p_id:id});if(r)toast(r.spin_earned?'Damga eklendi. Müşteri sürpriz hakkı kazandı 🎁':`Damga eklendi (toplam ${r.stamps})`)}
   else{if(!confirm('Emin misin? Bu randevuya damga verilmez.'))return;await call('admin_set_status',{p_id:id,p_status:ac})}vAp()}}
 async function vCu(){const c=await call('admin_list_customers');if(!c)return;
- $('#v').innerHTML=`<p class="mut">Toplam ${c.length} müşteri</p>`+c.map(x=>`<div class="card"><div class="top"><div><b>${esc(x.full_name)}</b><br><small>${esc(x.phone)} · Kayıt: ${dd(x.created_at)}</small></div><div style="text-align:right">${x.stamps} damga<br><small>${x.appointments} randevu</small></div></div><div class="acts"><button class="btn g" data-a="add" data-id="${x.id}">+ Damga</button><button class="btn g" data-a="rem" data-id="${x.id}">− Damga</button></div></div>`).join('');
+ $('#v').innerHTML=`<p class="mut">Toplam ${c.length} müşteri</p>`+c.map(x=>`<div class="card"><div class="top"><div><b>${esc(x.full_name)}</b><br><small>${esc(x.phone)} · Kayıt: ${dd(x.created_at)}</small></div><div style="text-align:right">${x.stamps} damga<br><small>${x.appointments} randevu</small></div></div><div class="acts"><button class="btn g" data-a="add" data-id="${x.id}">+ Damga</button><button class="btn g" data-a="rem" data-id="${x.id}">− Damga</button><button class="btn r" data-a="del" data-id="${x.id}">Müşteriyi sil</button></div></div>`).join('');
  $('#v').onclick=async e=>{const id=e.target.dataset.id,ac=e.target.dataset.a;if(!id)return;
   if(ac=='add'&&confirm('Bu müşteriye elle 1 damga eklensin mi?'))await call('admin_add_stamp',{p_customer_id:id});
-  if(ac=='rem'&&confirm('Bu müşterinin son damgası silinsin mi?'))await call('admin_remove_stamp',{p_customer_id:id});vCu()}}
+  if(ac=='rem'&&confirm('Bu müşterinin son damgası silinsin mi?'))await call('admin_remove_stamp',{p_customer_id:id});
+  if(ac=='del'&&confirm('Bu müşterinin kişisel bilgileri (ad, telefon) silinecek ve gelecekteki randevuları iptal edilecek. Geri alınamaz. Emin misin?')){const r=await call('admin_delete_customer',{p_id:id});if(r)toast('Müşteri silindi')}
+  vCu()}}
 async function vPr(){const p=await call('admin_list_prizes');if(!p)return;
  const sum=p.filter(x=>x.active).reduce((s,x)=>s+x.weight,0)||1;
  const row=x=>`<div class="card" data-id="${x.id??''}"><label>Ödül adı</label><input class="n" value="${esc(x.name)}">
